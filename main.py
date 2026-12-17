@@ -168,7 +168,9 @@ def scene():
                    S(712 + dx * 1.12), S(730 + abs(dx) // 3),
                    S(17), ORANGE_DARK, 0.75)
 
-    # Left paw planted squarely on the keyboard.
+    # Left paw planted squarely on the keyboard, with a soft contact
+    # shadow so it reads as pressing the keys down, not floating.
+    ellipse(S(470), S(918), S(96), S(30), (60, 66, 84), 0.35)
     thick_line(S(615), S(795), S(478), S(878), S(84), ORANGE)
     ellipse(S(462), S(892), S(70), S(46), ORANGE)
     for dx in (-36, 0, 36):
@@ -180,6 +182,11 @@ def scene():
     ellipse(S(912), S(624), S(30), S(34), PINK)
     for dx, dy in ((-38, -34), (0, -48), (38, -34)):
         ellipse(S(912 + dx), S(600 + dy), S(15), S(19), PINK)
+    # Short motion ticks beside the raised paw: the universal
+    # "no no no" wave, readable even at thumbnail size.
+    for x1, y1, x2, y2 in ((982, 540, 1006, 512), (992, 600, 1018, 592),
+                           (982, 660, 1006, 684)):
+        thick_line(S(x1), S(y1), S(x2), S(y2), S(10), WHITE, 0.8)
 
     # Ears, then the big round head.
     polygon([(S(566), S(330)), (S(596), S(168)), (S(692), S(282))], ORANGE)
